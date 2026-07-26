@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Builder Studio Banner v2.4 - by Isokuniki</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome untuk Ikon Form -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .theme-transition {
+            transition: background-color 0.3s ease, border-color 0.3s ease, text-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        /* Kustomisasi bayangan agar lebih tua dan menonjol */
+        .custom-shadow-pastel {
+            box-shadow: 0 10px 25px -5px rgba(148, 163, 184, 0.45), 0 8px 10px -6px rgba(148, 163, 184, 0.45);
+        }
+        .custom-shadow-dark {
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.7), 0 8px 10px -6px rgba(15, 23, 42, 0.7);
+        }
+    </style>
+</head>
+<!-- Default langsung menggunakan warna Soft Pastel (#EEF1FF) -->
+<body id="bodyBg" class="bg-[#EEF1FF] text-slate-800 font-sans min-h-screen theme-transition pt-28 pb-10 px-4">
+
+    <!-- HEADER MELAYANG (STICKY TOP BAR) -->
+    <div id="stickyHeader" class="fixed top-0 left-0 right-0 bg-[#EEF1FF]/90 backdrop-blur-md z-50 border-b border-[#B1BCE6]/40 px-4 py-4 theme-transition">
+        <div class="max-w-4xl mx-auto flex items-center justify-between">
+            <!-- Sisi Kiri: Nama Aplikasi Dua Warna & Sub-judul -->
+            <div>
+                <h1 class="text-xl md:text-2xl font-black tracking-wide flex items-center gap-1.5">
+                    <span id="titlePart1" class="text-indigo-950">PROMPT BUILDER</span>
+                    <span id="titlePart2" class="text-amber-600">STUDIO BANNER</span>
+                </h1>
+                <p id="subTitleStudio" class="text-slate-500 font-bold text-xs tracking-widest uppercase mt-0.5">By Isokuniki</p>
+            </div>
+
+            <!-- Sisi Kanan: Tombol Pengubah Tema Minimalis (Tanpa Cardview Pembungkus) -->
+            <div class="flex space-x-1">
+                <!-- Tombol Default (Soft Pastel) -->
+                <button onclick="setTheme('pastel')" id="btnThemePastel" class="p-2.5 rounded-xl bg-indigo-600 text-white transition-all transform active:scale-95 shadow-sm" title="Soft Pastel Mode">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-3.388 1.62a15.994 15.994 0 01-1.655-4.52m11.838 4.235a3.375 3.375 0 00-5.06-2.917m5.06 2.917a5.353 5.353 0 01-1.517 4.01 5.353 5.353 0 01-4.01 1.517 3.375 3.375 0 01-2.917-5.06m6.927 2.45a15.994 15.994 0 00-4.52-1.655m4.52 1.655a15.998 15.998 0 01-1.62 3.388m-1.221-14.244a3.375 3.375 0 00-4.822-.211l-5.94 5.94a3.375 3.375 0 00-.211 4.822l1.284 1.285a15.997 15.997 0 013.388-1.62m4.522-8.5l1.285 1.284a15.998 15.998 0 01-1.62 3.388M11.25 10.5l-1.5 1.5"></path>
+                    </svg>
+                </button>
+                <!-- Tombol Gelap (Darker Pastel) -->
+                <button onclick="setTheme('dark')" id="btnThemeDark" class="p-2.5 rounded-xl text-slate-400 hover:bg-slate-200/60 transition-all transform active:scale-95" title="Dark Pastel Mode">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTAINER FORM (BISA DI-SCROLL KE ATAS BAWAH) -->
+    <div class="max-w-4xl mx-auto">
+        <div class="space-y-6">
+
+            <!-- 1. DATA INFORMASI -->
+            <div id="card1" class="bg-[#D2DAFF] p-6 rounded-2xl custom-shadow-pastel border border-[#B1BCE6] theme-transition">
+                <div class="flex items-center space-x-3 mb-4">
+                    <div id="iconBox1" class="p-2 bg-blue-600/10 text-blue-700 rounded-lg"><i class="fa-solid fa-file-text text-xl"></i></div>
+                    <h2 id="txtCard1" class="text-lg font-bold text-slate-800">1. Data Informasi (Teks Banner)</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1 card-label">Judul Utama</label>
+                        <input type="text" id="judulUtama" placeholder="Contoh: Isokuniki Art Studio" class="w-full bg-white border border-[#B1BCE6] text-slate-900 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600 theme-transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1 card-label">Sub Judul</label>
+                        <input type="text" id="subJudul" placeholder="Contoh: Design and Print" class="w-full bg-white border border-[#B1BCE6] text-slate-900 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600 theme-transition">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1 card-label">Informasi Data / Deskripsi</label>
+                        <textarea id="deskripsi" rows="2" placeholder="Contoh: Daftar layanan, spesifikasi produk..." class="w-full bg-white border border-[#B1BCE6] text-slate-900 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600 resize-none theme-transition"></textarea>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1 card-label">Slogan</label>
+                        <input type="text" id="slogan" placeholder="Contoh: Bring Your Ideas To Life" class="w-full bg-white border border-[#B1BCE6] text-slate-900 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600 theme-transition">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. PANEL KONTAK & ALAMAT -->
+            <div id="card2" class="bg-[#D2DAFF] p-6 rounded-2xl custom-shadow-pastel border border-[#B1BCE6] theme-transition">
+                <div class="flex items-center space-x-3 mb-4">
+                    <div id="iconBox2" class="p-2 bg-emerald-600/10 text-emerald-700 rounded-lg"><i class="fa-solid fa-address-book text-xl"></i></div>
+                    <h2 id="txtCard2" class="text-lg font-bold text-slate-800">2. Panel Kontak & Alamat</h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1 card-label"><i class="fa-brands fa-whatsapp text-green-500 mr-1"></i> WhatsApp</label>
+                        <input type="text" id="wa" placeholder="0812..." class="w-full bg-white border border-[#B1BCE6] text-slate-900 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-indigo-600 theme-transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1 card-label"><i class="fa-brands fa-instagram text-pink-500 mr-1"></i> Instagram</label>
+                        <input type="text" id="ig" placeholder="@isokuniki" class="w-full bg-white border border-[#B1BCE6] text-slate-900 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-indigo-600 theme-transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1 card-label"><i class="fa-brands fa-youtube text-red-600 mr-1"></i> YouTube</label>
+                        <input type="text" id="yt" placeholder="Isokuniki Channel" class="w-full bg-white border border-[#B1BCE6] text-slate-900 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-indigo-600 theme-transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1 card-label"><i class="fa-brands fa-tiktok mr-1"></i> Tiktok</label>
+                        <input type="text" id="tiktok" placeholder="@isokuniki" class="w-full bg-white border border-[#B1BCE6] text-slate-900 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-indigo-600 theme-transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1 card-label"><i class="fa-brands fa-facebook text-blue-600 mr-1"></i> Facebook</label>
+                        <input type="text" id="fb" placeholder="Isokuniki Studio" class="w-full bg-white border border-[#B1BCE6] text-slate-900 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-indigo-600 theme-transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1 card-label"><i class="fa-solid fa-location-dot text-red-500 mr-1"></i> Alamat</label>
+                        <input type="text" id="alamat" placeholder="Nama Kota/Jalan" class="w-full bg-white border border-[#B1BCE6] text-slate-900 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-indigo-600 theme-transition">
+                    </div>
+                    <div class="sm:col-span-2 md:col-span-3">
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1 card-label">Kontak Lain / Tambahan</label>
+                        <input type="text" id="kontakTambahan" placeholder="Website / Email / Telegram..." class="w-full bg-white border border-[#B1BCE6] text-slate-900 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-indigo-600 theme-transition">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. BAHAN VISUAL -->
+            <div id="card3" class="bg-[#D2DAFF] p-6 rounded-2xl custom-shadow-pastel border border-[#B1BCE6] theme-transition">
+                <div class="flex items-center space-x-3 mb-4">
+                    <div id="iconBox3" class="p-2 bg-purple-600/10 text-purple-700 rounded-lg"><i class="fa-solid fa-images text-xl"></i></div>
+                    <h2 id="txtCard3" class="text-lg font-bold text-slate-800">3. Bahan Visual & File Referensi Gambar</h2>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Upload Logo -->
+                        <div id="uploadBoxLogo" class="bg-[#AAC4FF]/40 p-4 rounded-xl border-2 border-dashed border-[#B1BCE6] theme-transition">
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-2 card-label"><i class="fa-solid fa-crown mr-1 text-amber-500"></i> Upload Logo</label>
+                            <input type="file" id="uploadLogo" accept="image/*" onchange="previewSingleImage(this, 'previewLogoContainer')" class="block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-amber-50 file:text-amber-700 hover:file:bg-amber-100 cursor-pointer">
+                            <div id="previewLogoContainer" class="mt-3 hidden">
+                                <img id="previewLogoImg" src="" class="h-14 w-auto object-contain rounded border border-[#B1BCE6] bg-white p-1">
+                                <span id="logoFileName" class="text-[10px] text-slate-500 block mt-1"></span>
+                            </div>
+                        </div>
+
+                        <!-- Upload Foto Produk -->
+                        <div id="uploadBoxProduk" class="bg-[#AAC4FF]/40 p-4 rounded-xl border-2 border-dashed border-[#B1BCE6] theme-transition">
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-2 card-label"><i class="fa-solid fa-box-open mr-1 text-blue-500"></i> Foto Produk (Min. 5 Disarankan)</label>
+                            <input type="file" id="uploadProduk" accept="image/*" multiple onchange="previewMultipleImages(this, 'previewProdukContainer')" class="block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer">
+                            <div id="previewProdukContainer" class="mt-3 flex flex-wrap gap-2 hidden"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1 card-label">Elemen Pendukung Lainnya</label>
+                        <input type="text" id="elemenPendukung" placeholder="Contoh: Ornamen emas islami, efek abstrak 3d" class="w-full bg-white border border-[#B1BCE6] text-slate-900 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600 theme-transition">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. SPESIFIKASI & REFERENSI -->
+            <div id="card4" class="bg-[#D2DAFF] p-6 rounded-2xl custom-shadow-pastel border border-[#B1BCE6] theme-transition">
+                <div class="flex items-center space-x-3 mb-4">
+                    <div id="iconBox4" class="p-2 bg-orange-600/10 text-orange-700 rounded-lg"><i class="fa-solid fa-sliders text-xl"></i></div>
+                    <h2 id="txtCard4" class="text-lg font-bold text-slate-800">4. Spesifikasi & Referensi Gaya</h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1 card-label">Orientasi</label>
+                        <select id="orientasi" class="w-full bg-white border border-[#B1BCE6] text-slate-900 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600 cursor-pointer theme-transition">
+                            <option value="landscape">Landscape (Horizontal / Spanduk)</option>
+                            <option value="portrait">Portrait (Vertikal / X-Banner)</option>
+                            <option value="square">Square (1:1 / Ukuran Sama Sisi)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1 card-label">Ukuran Banner</label>
+                        <input type="text" id="ukuranBanner" placeholder="Contoh: 1x1 meter, 3x1 meter" class="w-full bg-white border border-[#B1BCE6] text-slate-900 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600 theme-transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1 card-label">Warna Dominan</label>
+                        <input type="text" id="warnaDominan" placeholder="Contoh: Hijau emerald dengan kombinasi emas" class="w-full bg-white border border-[#B1BCE6] text-slate-900 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600 theme-transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1 card-label">Tema Desain</label>
+                        <select id="temaDesain" onchange="toggleTemaCustom(this.value)" class="w-full bg-white border border-[#B1BCE6] text-slate-900 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600 cursor-pointer theme-transition">
+                            <option value="Modern & Minimalis">Modern & Minimalis</option>
+                            <option value="Bold Colorful">Bold Colorful</option>
+                            <option value="Classic & Elegan">Classic & Elegan</option>
+                            <option value="Profesional & Corporate">Profesional & Corporate</option>
+                            <option value="Fun & Playful">Fun & Playful</option>
+                            <option value="Vintage / Retro">Vintage / Retro</option>
+                            <option value="custom">Custom (Tulis Sendiri...)</option>
+                        </select>
+                    </div>
+                    <div id="customTemaWrapper" class="hidden sm:col-span-2">
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1 card-label">Tulis Tema Kustom Anda</label>
+                        <input type="text" id="temaCustomInput" placeholder="Contoh: Spanduk Warung Tradisional Modern" class="w-full bg-white border border-[#B1BCE6] text-slate-900 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600 theme-transition">
+                    </div>
+
+                    <!-- Upload Referensi Gambar Bebas -->
+                    <div id="uploadBoxRef" class="sm:col-span-2 bg-[#AAC4FF]/40 p-4 rounded-xl border-2 border-dashed border-[#B1BCE6] mt-2 theme-transition">
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-2 card-label"><i class="fa-solid fa-paste mr-1 text-orange-500"></i> Upload Referensi Desain (Boleh Lebih dari Satu)</label>
+                        <input type="file" id="uploadReferensi" accept="image/*" multiple onchange="previewMultipleImages(this, 'previewRefContainer')" class="block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-orange-50 file:text-orange-700 hover:file:bg-orange-100 cursor-pointer">
+                        <div id="previewRefContainer" class="mt-3 flex flex-wrap gap-2 hidden"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. PROMPT PENDUKUNG -->
+            <div id="card5" class="bg-[#D2DAFF] p-6 rounded-2xl custom-shadow-pastel border border-[#B1BCE6] theme-transition">
+                <div class="flex items-center space-x-3 mb-4">
+                    <div id="iconBox5" class="p-2 bg-rose-600/10 text-rose-700 rounded-lg"><i class="fa-solid fa-wand-magic-sparkles text-xl"></i></div>
+                    <h2 id="txtCard5" class="text-lg font-bold text-slate-800">5. Prompt Pendukung</h2>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1 card-label">Engine Tweaks / Parameter Tambahan AI</label>
+                    <input type="text" id="promptPendukung" placeholder="Contoh: ultra-detailed vector illustration, microstock style" class="w-full bg-white border border-[#B1BCE6] text-slate-900 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600 theme-transition">
+                </div>
+            </div>
+
+            <!-- 6. TOMBOL GENERATE -->
+            <button onclick="generatePromptStudioV2()" class="w-full bg-gradient-to-r from-blue-950 via-indigo-900 to-slate-900 hover:opacity-95 text-white font-bold py-4 px-6 rounded-2xl shadow-xl transition-all duration-300 transform active:scale-[0.99] flex items-center justify-center space-x-2 text-lg">
+                <i class="fa-solid fa-compass-drafting animate-bounce"></i>
+                <span>6. Generate Prompt AI Isokuniki</span>
+            </button>
+
+            <!-- 7. PROMPT OUTPUT -->
+            <div id="card7" class="bg-[#D2DAFF] p-6 rounded-2xl custom-shadow-pastel border border-[#B1BCE6] relative theme-transition">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center space-x-3">
+                        <div id="iconBox7" class="p-2 bg-amber-500/10 text-amber-600 rounded-lg"><i class="fa-solid fa-code text-xl"></i></div>
+                        <h2 id="txtCard7" class="text-lg font-bold text-slate-800">7. Prompt Output</h2>
+                    </div>
+                    <button onclick="copyGeneratedPrompt()" class="bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold py-2 px-4 rounded-xl transition-all flex items-center space-x-1.5 active:scale-95 shadow-sm">
+                        <i id="copyIcon" class="fa-regular fa-copy"></i>
+                        <span id="copyText">Salin Hasil Prompt</span>
+                    </button>
+                </div>
+                <div class="bg-slate-900 rounded-xl p-4 border border-slate-800 min-h-[120px]">
+                    <p id="outputPromptText" class="text-sm text-gray-300 leading-relaxed italic select-all">Silakan isi form di atas, lalu tekan tombol "Generate Prompt AI Isokuniki".</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- LOGIKA CORE JAVASCRIPT TEMA ADAPTIF -->
+    <script>
+        let uploadLogoName = "";
+        let uploadProductNames = [];
+        let uploadRefNames = [];
+
+        // Fungsi Switcher Tema (Default Soft Pastel vs Darker Pastel)
+        function setTheme(theme) {
+            const body = document.getElementById('bodyBg');
+            const stickyHeader = document.getElementById('stickyHeader');
+            const titlePart1 = document.getElementById('titlePart1');
+            const subTitleStudio = document.getElementById('subTitleStudio');
+            
+            const btnPastel = document.getElementById('btnThemePastel');
+            const btnDark = document.getElementById('btnThemeDark');
+            
+            const cards = [
+                document.getElementById('card1'), document.getElementById('card2'), 
+                document.getElementById('card3'), document.getElementById('card4'), 
+                document.getElementById('card5'), document.getElementById('card7')
+            ];
+
+            const cardTitles = [
+                document.getElementById('txtCard1'), document.getElementById('txtCard2'),
+                document.getElementById('txtCard3'), document.getElementById('txtCard4'),
+                document.getElementById('txtCard5'), document.getElementById('txtCard7')
+            ];
+
+            const cardLabels = document.querySelectorAll('.card-label');
+            const textboxes = document.querySelectorAll('input[type="text"], textarea, select');
+            const dashedBoxes = [
+                document.getElementById('uploadBoxLogo'),
+                document.getElementById('uploadBoxProduk'),
+                document.getElementById('uploadBoxRef')
+            ];
+
+            if (theme === 'dark') {
+                // Mode Gelap: Background seluruhnya jadi Navy/Indigo Pastel Redup
+                body.className = "bg-[#1E2238] text-gray-100 font-sans min-h-screen pt-28 pb-10 px-4 theme-transition";
+                stickyHeader.className = "fixed top-0 left-0 right-0 bg-[#1E2238]/90 backdrop-blur-md z-50 border-b border-[#3D4573] px-4 py-4 theme-transition";
+                titlePart1.className = "text-white transition-colors";
+                subTitleStudio.className = "text-slate-400 font-bold text-xs tracking-widest uppercase mt-0.5 transition-colors";
+
+                // Cardview berubah warna ke Pastel Tua dengan bayangan yang dipertajam
+                cards.forEach(c => {
+                    if (c) {
+                        c.className = "bg-[#2D3354] p-6 rounded-2xl custom-shadow-dark border border-[#3D4573] theme-transition";
+                    }
+                });
+
+                // Judul besar text dalam Cardview diubah ke putih agar sangat kontras
+                cardTitles.forEach(t => { if (t) t.className = "text-lg font-bold text-white"; });
+
+                // Sub-label (Keterangan kecil kolom input) dibuat putih terang benderang agar jelas terbaca!
+                cardLabels.forEach(lbl => {
+                    lbl.className = "block text-xs font-bold text-gray-200 uppercase mb-1 card-label";
+                });
+
+                // Textbox isian tetap dibuat Terang Lembut keabuan agar ketikan hitam kontras 100%
+                textboxes.forEach(tb => {
+                    tb.className = "w-full bg-[#F1F3F9] border border-[#3D4573] text-slate-950 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-amber-400 theme-transition placeholder-slate-400 font-medium";
+                });
+                
+                // Sinkronisasi kolom input kontak agar tetap rapi di mode gelap
+                document.querySelectorAll('.grid-cols-1 input').forEach(inp => {
+                    if(inp.id !== 'elemenPendukung' && inp.id !== 'promptPendukung' && inp.id !== 'temaCustomInput') {
+                        inp.className = "w-full bg-[#F1F3F9] border border-[#3D4573] text-slate-950 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-amber-400 theme-transition placeholder-slate-400 font-medium";
+                    }
+                });
+
+                // Area putus-putus upload file pada mode gelap
+                dashedBoxes.forEach(db => {
+                    if (db) db.className = "bg-[#1E2238]/60 p-4 rounded-xl border-2 border-dashed border-[#3D4573] theme-transition";
+                });
+
+                // Set status aktif tombol SVG
+                btnDark.className = "p-2.5 rounded-xl bg-amber-500 text-white transition-all transform active:scale-95 shadow-md";
+                btnPastel.className = "p-2.5 rounded-xl text-slate-400 hover:bg-slate-700 transition-all transform active:scale-95";
+            } else {
+                // Kembali ke DEFAULT (Soft Pastel Cerah Semula)
+                body.className = "bg-[#EEF1FF] text-slate-800 font-sans min-h-screen pt-28 pb-10 px-4 theme-transition";
+                stickyHeader.className = "fixed top-0 left-0 right-0 bg-[#EEF1FF]/90 backdrop-blur-md z-50 border-b border-[#B1BCE6]/40 px-4 py-4 theme-transition";
+                titlePart1.className = "text-indigo-950 transition-colors";
+                subTitleStudio.className = "text-slate-500 font-bold text-xs tracking-widest uppercase mt-0.5 transition-colors";
+                
+                cards.forEach(c => {
+                    if (c) {
+                        c.className = "bg-[#D2DAFF] p-6 rounded-2xl custom-shadow-pastel border border-[#B1BCE6] theme-transition";
+                    }
+                });
+
+                cardTitles.forEach(t => { if (t) t.className = "text-lg font-bold text-slate-800"; });
+
+                cardLabels.forEach(lbl => {
+                    lbl.className = "block text-xs font-bold text-slate-500 uppercase mb-1 card-label";
+                });
+
+                textboxes.forEach(tb => {
+                    tb.className = "w-full bg-white border border-[#B1BCE6] text-slate-900 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600 theme-transition";
+                });
+                
+                document.getElementById('wa').className = "w-full bg-white border border-[#B1BCE6] text-slate-900 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-indigo-600 theme-transition";
+                document.getElementById('ig').className = "w-full bg-white border border-[#B1BCE6] text-slate-900 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-indigo-600 theme-transition";
+                document.getElementById('yt').className = "w-full bg-white border border-[#B1BCE6] text-slate-900 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-indigo-600 theme-transition";
+                document.getElementById('tiktok').className = "w-full bg-white border border-[#B1BCE6] text-slate-900 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-indigo-600 theme-transition";
+                document.getElementById('fb').className = "w-full bg-white border border-[#B1BCE6] text-slate-900 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-indigo-600 theme-transition";
+                document.getElementById('alamat').className = "w-full bg-white border border-[#B1BCE6] text-slate-900 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-indigo-600 theme-transition";
+
+                dashedBoxes.forEach(db => {
+                    if (db) db.className = "bg-[#AAC4FF]/40 p-4 rounded-xl border-2 border-dashed border-[#B1BCE6] theme-transition";
+                });
+
+                btnPastel.className = "p-2.5 rounded-xl bg-indigo-600 text-white transition-all transform active:scale-95 shadow-md";
+                btnDark.className = "p-2.5 rounded-xl text-slate-400 hover:bg-slate-200/60 transition-all transform active:scale-95";
+            }
+        }
+
+        function toggleTemaCustom(val) {
+            const wrapper = document.getElementById('customTemaWrapper');
+            if (val === 'custom') {
+                wrapper.classList.remove('hidden');
+            } else {
+                wrapper.classList.add('hidden');
+            }
+        }
+
+        function previewSingleImage(input, containerId) {
+            const container = document.getElementById(containerId);
+            const img = document.getElementById('previewLogoImg');
+            const nameSpan = document.getElementById('logoFileName');
+            
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                uploadLogoName = file.name;
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    img.src = e.target.result;
+                    nameSpan.innerText = file.name + " (" + (file.size/1024/1024).toFixed(2) + " MB)";
+                    container.classList.remove('hidden');
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function previewMultipleImages(input, containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = "";
+            let names = [];
+
+            if (input.files) {
+                container.classList.remove('hidden');
+                Array.from(input.files).forEach(file => {
+                    names.push(file.name);
+                    const reader = new FileReader();
+                    
+                    const wrap = document.createElement('div');
+                    wrap.className = "relative inline-block";
+                    
+                    const img = document.createElement('img');
+                    img.className = "h-14 w-14 object-cover rounded border border-[#B1BCE6] bg-white p-0.5";
+                    
+                    const lbl = document.createElement('span');
+                    lbl.className = "absolute bottom-0 left-0 right-0 text-[7px] bg-black/70 text-white truncate px-0.5 text-center";
+                    lbl.innerText = file.name;
+
+                    reader.onload = function(e) {
+                        img.src = e.target.result;
+                    }
+                    reader.readAsDataURL(file);
+                    
+                    wrap.appendChild(img);
+                    wrap.appendChild(lbl);
+                    container.appendChild(wrap);
+                });
+            }
+
+            if (containerId === 'previewProdukContainer') {
+                uploadProductNames = names;
+            } else if (containerId === 'previewRefContainer') {
+                uploadRefNames = names;
+            }
+        }
+
+        function generatePromptStudioV2() {
+            const judul = document.getElementById('judulUtama').value.trim();
+            const subJudul = document.getElementById('subJudul').value.trim();
+            const deskripsi = document.getElementById('deskripsi').value.trim();
+            const slogan = document.getElementById('slogan').value.trim();
+            
+            const wa = document.getElementById('wa').value.trim();
+            const ig = document.getElementById('ig').value.trim();
+            const yt = document.getElementById('yt').value.trim();
+            const tiktok = document.getElementById('tiktok').value.trim();
+            const fb = document.getElementById('fb').value.trim();
+            const alamat = document.getElementById('alamat').value.trim();
+            const kontakTambahan = document.getElementById('kontakTambahan').value.trim();
+
+            const elemen = document.getElementById('elemenPendukung').value.trim();
+            const orientasi = document.getElementById('orientasi').value;
+            const ukuran = document.getElementById('ukuranBanner').value.trim();
+            const warna = document.getElementById('warnaDominan').value.trim();
+            
+            let tema = document.getElementById('temaDesain').value;
+            if (tema === 'custom') {
+                tema = document.getElementById('temaCustomInput').value.trim() || 'Custom Artistic';
+            }
+            const pendukung = document.getElementById('promptPendukung').value.trim();
+
+            let aspectParam = "--ar 16:9"; 
+            if (orientasi === 'portrait') {
+                aspectParam = "--ar 9:16";
+            } else if (orientasi === 'square') {
+                aspectParam = "--ar 1:1";
+            }
+
+            if (ukuran) {
+                const cleanUk = ukuran.toLowerCase().replace(/\s/g, '');
+                const match = cleanUk.match(/^(\d+)[x:-](\d+)/);
+                if (match) {
+                    aspectParam = `--ar ${match[1]}:${match[2]}`;
+                }
+            }
+
+            let listKontak = [];
+            if (wa) listKontak.push(`WhatsApp: ${wa}`);
+            if (ig) listKontak.push(`Instagram: ${ig}`);
+            if (yt) listKontak.push(`YouTube: ${yt}`);
+            if (tiktok) listKontak.push(`TikTok: ${tiktok}`);
+            if (fb) listKontak.push(`Facebook: ${fb}`);
+            if (alamat) listKontak.push(`Address Location: ${alamat}`);
+            if (kontakTambahan) listKontak.push(kontakTambahan);
+
+            let kontakLayoutStr = listKontak.length > 0 ? `organized clear contact details panel containing [${listKontak.join(', ')}]` : 'clean corporate info panel layout at the bottom border';
+
+            let promptFinal = `A professional commercial ${tema} studio banner graphic asset, set in ${orientasi} orientation frame grid layout.`;
+            
+            if (warna) {
+                promptFinal += ` Dominated by a professional ${warna} color scheme palette.`;
+            } else {
+                promptFinal += ` Well-balanced commercial color layout scheme.`;
+            }
+
+            let visualArray = [];
+            if (uploadLogoName) {
+                visualArray.push(`incorporating company branding emblem matching file reference [${uploadLogoName}] on corner grid`);
+            }
+            if (uploadProductNames.length > 0) {
+                visualArray.push(`showcasing high-fidelity product images composition based on elements from uploaded files [${uploadProductNames.join(', ')}]`);
+            }
+            if (uploadRefNames.length > 0) {
+                visualArray.push(`overall creative composition grid layout parameters heavily inspired by style guide reference image files [${uploadRefNames.join(', ')}]`);
+            }
+            if (elemen) {
+                visualArray.push(elemen);
+            }
+
+            if (visualArray.length > 0) {
+                promptFinal += ` Featuring structured layout assets: ${visualArray.join(', ')}.`;
+            } else {
+                promptFinal += ` Featuring commercial microstock grade vector design layers, balanced typography padding, and geometric frame elements.`;
+            }
+
+            let teksZonasi = ` Features precise graphic typography zones placeholder for`;
+            teksZonasi += judul ? ` main title text "${judul}"` : ` main bold graphic promotional title`;
+            if (subJudul) teksZonasi += `, subtitle tag "${subJudul}"`;
+            if (slogan) teksZonasi += `, brand corporate slogan "${slogan}"`;
+            if (deskripsi) teksZonasi += `, and bullet points informative content text: [${deskripsi}]`;
+            
+            promptFinal += teksZonasi + `. Layout integrated with ${kontakLayoutStr}.`;
+            promptFinal += ` Hyper-clean sharp edges vector aesthetic, microstock graphic asset guidelines, premium print-ready template parameters, 8k ultra-sharp details clarity, octane render rendering level alignment, clean vector art`;
+
+            if (pendukung) {
+                promptFinal += `, ${pendukung}`;
+            }
+
+            promptFinal += ` ${aspectParam}`;
+            document.getElementById('outputPromptText').innerText = promptFinal;
+        }
+
+        function copyGeneratedPrompt() {
+            const text = document.getElementById('outputPromptText').innerText;
+            if (text.includes('Silakan isi form')) {
+                alert('Silakan isi data lalu klik tombol "Generate Prompt AI Isokuniki" terlebih dahulu.');
+                return;
+            }
+
+            navigator.clipboard.writeText(text).then(() => {
+                const txt = document.getElementById('copyText');
+                const ico = document.getElementById('copyIcon');
+                txt.innerText = "Berhasil Disalin!";
+                ico.className = "fa-solid fa-square-check text-green-300";
+
+                setTimeout(() => {
+                    txt.innerText = "Salin Hasil Prompt";
+                    ico.className = "fa-regular fa-copy";
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
